@@ -33,8 +33,7 @@ services:
       com.ddev.approot: ${DDEV_APPROOT}
     volumes:
       - opensearch:/usr/share/opensearch/data
-      - ".:/mnt/ddev_config"
-      - "ddev-global-cache:/mnt/ddev-global-cache"
+      - ".:/mnt/ddev_config:ro"
     healthcheck:
       test: ["CMD-SHELL", "curl --fail -s localhost:9200"]
 
